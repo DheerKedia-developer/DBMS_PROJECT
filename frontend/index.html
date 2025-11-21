@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Disease Prediction Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Disease Prediction System - Demo</h1>
+
+    <section class="card">
+      <h2>Add / Edit Patient</h2>
+      <form id="patientForm">
+        <input id="patient_id" name = "patient_id" placeholder="Patient ID (PT0001)" required/>
+        <input id="name" name = "name" placeholder="Name" required />
+        <input id="age" name = "age" type="number" placeholder="Age" />
+        <select id="gender" name = "gender">
+          <option value="M" name = "M">M</option>
+          <option value="F" name = "F">F</option>
+          <option value="O" name = "O">O</option>
+        </select>
+        <input id="contact_number" name = "contact_number" placeholder="Contact" />
+        <input id="blood_group" name = "blood_group" placeholder="Blood Group" />
+        <input id="emergency_contact" name = "emergency_contact" placeholder="Emergency Contact" />
+        <textarea id="address" name = "address" placeholder="Address"></textarea>
+        <button type="submit">Save Patient</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Patients</h2>
+      <div id="patientsList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Add Symptom</h2>
+      <form id="symptomForm">
+        <input id="sym_patient_id" placeholder="Patient ID (PT0001)" required />
+        <textarea id="symptom_description" placeholder="Symptom description" required></textarea>
+        <select id="severity">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+        <input id="date_reported" type="date" />
+        <button type="submit">Add Symptom</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Symptoms</h2>
+      <div id="symptomsList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Predictions</h2>
+      <form id="predictionForm">
+        <input id="symptom_entry_id" placeholder="Symptom Entry ID" required />
+        <input id="predicted_disease" placeholder="Predicted Disease" required />
+        <input id="probability_score" type="number" placeholder="Probability (%)" step="0.01" />
+        <textarea id="suggested_tests" placeholder="Suggested Tests"></textarea>
+        <button type="submit">Save Prediction</button>
+      </form>
+      <div id="predictionsList"></div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
